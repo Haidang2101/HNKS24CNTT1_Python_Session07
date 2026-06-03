@@ -1,0 +1,23 @@
+Vì sao student_name.strip() không thay đổi biến student_name?
+Vì .strip() không sửa chuỗi gốc mà trả về một chuỗi mới đã được xóa khoảng trắng.
+Dòng code chỉ gọi phương thức rồi bỏ đi kết quả, không gán lại vào student_name,
+nên biến vẫn giữ nguyên giá trị cũ có khoảng trắng hai đầu.
+
+
+Vì sao student_name.title() không tạo ra "Nguyen Van A"?
+Vì .title() được gọi trên student_name gốc vẫn còn khoảng trắng và chưa được strip.
+Hơn nữa, kết quả trả về cũng không được gán lại vào biến nào,
+nên chuỗi đã viết hoa đúng bị mất luôn mà không được lưu.
+
+
+Vì sao student_code.upper() không làm mã học viên thành chữ hoa?
+Cùng lý do — .upper() trả về chuỗi mới đã viết hoa toàn bộ,
+nhưng kết quả đó không được gán lại vào student_code.
+Biến student_code vẫn trỏ đến chuỗi gốc chưa thay đổi.
+
+Vì sao email.lower() không làm email thành chữ thường?
+Tương tự, .lower() tạo ra chuỗi mới viết thường nhưng không được lưu lại. 
+Biến email vẫn giữ nguyên chuỗi gốc có chữ hoa và khoảng trắng.
+
+Muốn các phương thức có hiệu lực, cần làm gì?
+Phải gán kết quả trả về vào biến. Có thể gán vào chính biến đó hoặc biến mới

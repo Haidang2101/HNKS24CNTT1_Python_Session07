@@ -1,0 +1,47 @@
+# Phân tích Input / Output
+# Thành phần        Kiểu         Mô tả 
+# raw_data            str      Chuỗi thô, nhân viên cách nhau bởi |, trường cách nhau bởi ;
+# Lựa chọn menu       str      Người dùng nhập 1-4, cần kiểm tra hợp lệ
+# Mã tìm kiếm         str      Có thể thừa khoảng trắng, viết thường
+# Output báo cáo      str      Bảng căn lề, số điện thoại đã che/xử lý
+
+# Cấu trúc mỗi nhân viên sau khi tách:
+# parts[0] = ID        → upper()
+# parts[1] = Họ tên    → strip().title()
+# parts[2] = SĐT       → xóa "-", kiểm tra isdigit(), che 6 số đầu
+# parts[3] = Phòng ban → strip().upper()
+
+# Đề xuất giải pháp
+# Tách dữ liệu 2 tầng: split("|") để lấy từng nhân viên, rồi split(";") để lấy từng trường. Lưu tất cả vào một list các dict để dễ truy xuất khi tìm kiếm. Xử lý SĐT theo 3 bước: xóa - → kiểm tra isdigit() → che hoặc báo lỗi.
+
+# Pseudocode
+# # Khởi động: parse toàn bộ raw_data thành danh sách nhân viên
+# FUNCTION parse_data(raw_data):
+#     danh_sach = []
+#     VỚI MỖI nhan_vien trong raw_data.split("|"):
+#         parts = nhan_vien.split(";")
+#         id       = parts[0].strip().upper()
+#         ho_ten   = parts[1].strip().title()
+#         sdt_raw  = parts[2].strip().replace("-", "")
+#         phong_ban = parts[3].strip().upper()
+
+#         NẾU sdt_raw.isdigit():
+#             sdt = "******" + sdt_raw[6:]
+#         NGƯỢC LẠI:
+#             sdt = "Invalid Format"
+
+#         danh_sach.append({id, ho_ten, sdt, phong_ban})
+#     RETURN danh_sach
+
+# # Vòng lặp menu chính
+# WHILE True:
+#     Hiển thị menu
+#     lua_chon = input()
+
+#     NẾU lua_chon == "1": in raw_data
+#     NẾU lua_chon == "2": in bảng báo cáo
+#     NẾU lua_chon == "3":
+#         ma_tim = input().strip().upper()
+#         Tìm trong danh_sach → in hoặc "Không tìm thấy"
+#     NẾU lua_chon == "4": break
+#     NGƯỢC LẠI: "Lựa chọn không hợp lệ"

@@ -1,0 +1,25 @@
+Vì sao transaction.strip() không thay đổi chuỗi ban đầu?
+Chuỗi trong Python có tính bất biến. .strip() trả về chuỗi mới đã xóa khoảng trắng nhưng không lưu lại đâu cả. Biến transaction vẫn giữ nguyên chuỗi gốc có khoảng trắng hai đầu vì thiếu lệnh gán transaction = transaction.strip().
+
+Chuỗi giao dịch thực tế được phân tách bằng ký tự nào?
+Nhìn vào chuỗi gốc:
+"  nguyEN vAn a | PYTHON-01 | 15000000 | paid  "
+Các trường dữ liệu được phân tách bằng dấu | (pipe), không phải dấu -.
+
+Vì sao transaction.split("-") là sai?
+Dấu - xuất hiện bên trong chính mã khóa học PYTHON-01, không phải ký tự phân cách giữa các trường. Dùng split("-") sẽ cắt nhầm vào trong dữ liệu thay vì tách đúng theo cấu trúc.
+
+Sau khi tách bằng sai delimiter, dữ liệu trong parts bị lệch như thế nào?
+pythontransaction.split("-")
+# Kết quả:
+# parts[0] = "  nguyEN vAn a | PYTHON"   ← sai, bị cắt giữa chừng
+# parts[1] = "01 | 15000000 | paid  "    ← sai, trộn lẫn nhiều trường
+Toàn bộ ánh xạ parts[0] → tên, parts[1] → khóa học... đều sai hết vì cắt nhầm chỗ.
+
+Vì sao cần .strip() lại từng phần sau khi split()?
+Sau khi split("|"), mỗi phần vẫn còn khoảng trắng thừa ở hai đầu do cấu trúc chuỗi gốc:
+" nguyEN vAn a "  |  " PYTHON-01 "  |  " 15000000 "  |  " paid "
+Nếu không .strip() từng phần thì .title() sẽ cho ra " Nguyen Van A " vẫn còn dấu cách thừa, và so sánh dữ liệu về sau sẽ bị sai.
+
+Vì sao cần chuyển amount sang số trước khi định dạng tiền?
+split() luôn trả về chuỗi, nên amount = " 15000000 " là kiểu str. Không thể dùng định dạng số {:,} trên chuỗi — phải chuyển sang int trước thì Python mới biết cách thêm dấu phẩy phân cách hàng nghìn.
