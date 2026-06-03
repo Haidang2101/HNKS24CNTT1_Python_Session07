@@ -1,47 +1,27 @@
-# ============================================================
-# HỆ THỐNG QUẢN LÝ NHÂN SỰ — Rikkei Education
-# ============================================================
 
-# --- DỮ LIỆU THÔ ---
 raw_data = " eMP-001; nguyen van a ;0987654321;sale | Emp-002; Tran Thi B; 0912-345-678 ; mkt | EMP-003 ; le van C ; 0988abc123 ; IT "
 
 
-# ============================================================
-# HÀM XỬ LÝ SỐ ĐIỆN THOẠI
-# Kỹ thuật: replace() xóa dấu "-", isdigit() kiểm tra hợp lệ,
-#           slicing [6:] lấy 4 số cuối để che
-# ============================================================
 def xu_ly_sdt(sdt_raw):
-    # Bước 1: xóa khoảng trắng và dấu "-"
     sdt = sdt_raw.strip().replace("-", "")
 
-    # Bước 2: kiểm tra có toàn chữ số không
     if sdt.isdigit():
-        # Che 6 số đầu, giữ lại 4 số cuối
         return "******" + sdt[6:]
     else:
         return "Invalid Format"
 
-
-# ============================================================
-# HÀM PARSE: Tách raw_data thành danh sách nhân viên
-# Kỹ thuật: split("|") tách nhân viên, split(";") tách trường,
-#           strip()/upper()/title() chuẩn hóa từng trường
-# ============================================================
 def parse_data(raw_data):
     danh_sach = []
 
-    # Tách từng nhân viên theo dấu "|"
     cac_nhan_vien = raw_data.split("|")
 
     for nhan_vien in cac_nhan_vien:
-        # Tách từng trường theo dấu ";"
         parts = nhan_vien.split(";")
 
-        ma_id     = parts[0].strip().upper()          # EMP-001
-        ho_ten    = parts[1].strip().title()           # Nguyen Van A
-        sdt       = xu_ly_sdt(parts[2])               # ******4321 hoặc Invalid
-        phong_ban = parts[3].strip().upper()           # SALE
+        ma_id     = parts[0].strip().upper()         
+        ho_ten    = parts[1].strip().title()           
+        sdt       = xu_ly_sdt(parts[2])               
+        phong_ban = parts[3].strip().upper()           
 
         # Lưu vào dict để dễ truy xuất
         danh_sach.append({
@@ -54,9 +34,6 @@ def parse_data(raw_data):
     return danh_sach
 
 
-# ============================================================
-# HÀM HIỂN THỊ MENU
-# ============================================================
 def hien_thi_menu():
     print("\n===== HE THONG QUAN LY NHAN SU =====")
     print("1. Hien thi chuoi du lieu goc")
@@ -66,10 +43,6 @@ def hien_thi_menu():
     print("=====================================")
 
 
-# ============================================================
-# HÀM IN BÁO CÁO DẠNG BẢNG
-# Kỹ thuật: f-string với :<N căn lề trái từng cột
-# ============================================================
 def in_bao_cao(danh_sach):
     print("\n" + "=" * 55)
     print(f"{'MA ID':<12} {'HO TEN':<18} {'SDT':<12} {'PHONG BAN'}")
@@ -81,10 +54,6 @@ def in_bao_cao(danh_sach):
     print("=" * 55)
 
 
-# ============================================================
-# HÀM TÌM KIẾM THEO MÃ ID
-# Bẫy 2: strip().upper() để chuẩn hóa input trước khi so sánh
-# ============================================================
 def tim_kiem(danh_sach, ma_tim):
     # Chuẩn hóa mã tìm kiếm: xóa khoảng trắng + viết hoa
     ma_tim = ma_tim.strip().upper()
@@ -101,16 +70,9 @@ def tim_kiem(danh_sach, ma_tim):
     print("Khong tim thay nhan vien.")
 
 
-# ============================================================
-# KHỞI TẠO: Parse dữ liệu một lần duy nhất khi chạy chương trình
-# ============================================================
 danh_sach_nv = parse_data(raw_data)
 
 
-# ============================================================
-# VÒNG LẶP MENU CHÍNH
-# Bẫy 3: lựa chọn ngoài 1-4 hoặc nhập chữ → thông báo lỗi
-# ============================================================
 while True:
     hien_thi_menu()
     lua_chon = input("Nhap lua chon (1-4): ")
@@ -130,6 +92,5 @@ while True:
         print("Thoat chuong trinh.")
         break
 
-    # Bẫy 3: nhập sai hoặc nhập chữ
     else:
         print("Lua chon khong hop le, vui long nhap lai!")
